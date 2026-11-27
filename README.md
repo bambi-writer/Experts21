@@ -17,6 +17,7 @@ An AI drafting team for the Director of Media Relations and External Communicati
 | The skills (35 folders) | [.claude/skills/](.claude/skills/) |
 | Shared knowledge base and per-agent folders | [knowledge/](knowledge/) |
 | Daily review queue of drafts | [review-queue/](review-queue/) |
+| **Web app** (chat with your experts in a browser, deploy on Netlify) | [web/README.md](web/README.md) |
 
 ## Quick start
 1. Fill in `knowledge/priorities.md`, `knowledge/brand-rules.md` and `knowledge/central-comms-signoff.md`.

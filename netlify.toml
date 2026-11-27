@@ -1,0 +1,25 @@
+# Netlify builds the Experts21 web app from the web/ folder with no extra settings.
+# The only thing you add in Netlify is the ANTHROPIC_API_KEY environment variable
+# (and, recommended, ACCESS_PASSWORD). See web/README.md.
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # The agents' system prompts are bundled with the functions (never with the browser app).
+  included_files = ["netlify/lib/generated/**"]
+
+# Keep the app out of search engines and stop it being framed by other sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"

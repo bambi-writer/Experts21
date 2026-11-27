@@ -62,6 +62,7 @@ More example prompts: see `docs/how-to-talk-to-your-experts.md`.
 | `docs/` | The research library (eight topic files, sources, and the expert roster). Every agent's evidence. |
 | `knowledge/<agent-name>/` | One folder per agent. Each agent reads its own folder before every answer, and the README in each folder says what documents belong there. |
 | `knowledge/` | The shared knowledge base: priorities, Dean voice guide, faculty roster, reporter log, target reporters, coverage log, calendar, brand rules, central comms sign-off list. **Fill in `priorities.md`, `brand-rules.md` and `central-comms-signoff.md` first.** |
+| `web/` | React web app to chat with the experts, deployed on Netlify (see `web/README.md`). Built from the agent files at deploy time. |
 | `review-queue/` | Daily queues of drafts for the Director to review |
 | `.claude/agents/` | The 27 subagent definitions |
 | `.claude/skills/` | The 35 skills, each in `<skill-name>/SKILL.md` |
