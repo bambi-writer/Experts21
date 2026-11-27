@@ -165,6 +165,14 @@ A **skill** is a repeatable procedure with a fixed output format. Agents share s
 | S08 News monitoring digest | 6 | The daily starting point for the team |
 | S23 Brand and style check | 6 | Keeps content consistent across channels |
 
+## Build notes (added when the team was built as Claude Code agents)
+
+- **A01 Orchestrator is the same role as the requested "orchestrator that combines experts".** They are merged into one agent, `.claude/agents/orchestrator.md`, which both routes and combines answers and builds the review queue.
+- **A27 Agent Architect (meta agent)** was added: `.claude/agents/agent-architect.md`. It creates new agents and skills and improves existing ones. It never commits or pushes.
+- **Two skills were added:** S34 `team-routing` (orchestrator and agent-architect) and S35 `agent-and-skill-authoring` (agent-architect).
+- Total: **27 agents, 35 skills.** Agent files are named by role (for example A06 → `pitch-strategist.md`), and skills by procedure (for example S09 → `pitch-drafting`). The full ID → file map is in `CLAUDE.md`.
+- Shared knowledge-base templates live in `knowledge/`, and the daily review queue in `review-queue/`.
+
 ## What an agent should do with this
 
 - Find your role ID in Part 1, then load S01–S05 plus every skill that lists your ID in Part 2.

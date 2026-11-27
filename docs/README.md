@@ -33,7 +33,7 @@ Every file ends with **"What an agent should do with this"**.
 | 06 | [Timing and the communications ecosystem](06-timing-and-ecosystem.md) | Rapid response, editorial calendar, the hub-and-spoke content flow |
 | 07 | [Measurement](07-measurement.md) | Barcelona Principles 4.0, outcome metrics, what to report |
 | 08 | [Risks and guardrails](08-risks-and-guardrails.md) | Florida public records, AI accuracy, policy, reputational risk |
-| — | [Expert roster](expert-roster.md) | 26 expert roles (future agents) and 33 shared skills |
+| — | [Expert roster](expert-roster.md) | 26 expert roles plus the orchestrator and meta agent (27 agents built in `.claude/agents/`) and 35 skills (`.claude/skills/`) |
 | — | [Sources](sources.md) | Full bibliography with dates |
 
 ## Top 10 findings at a glance
