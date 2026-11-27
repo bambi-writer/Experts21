@@ -45,6 +45,8 @@ Use the agent-architect to add an agent for alumni magazine features.
 Have the agent-architect tighten the linkedin-post skill based on my edits below.
 ```
 
+More example prompts: see `docs/how-to-talk-to-your-experts.md`.
+
 ## Daily and weekly rhythm (from docs/06)
 - **Each morning:** "Orchestrator, run the morning digest and build today's review queue." The queue is written to `review-queue/YYYY-MM-DD.md`.
 - **Monday:** approve the week's pitches and LinkedIn queue.
