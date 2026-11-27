@@ -15,4 +15,7 @@ These files are the team's shared memory. **Agents read them. Only the listed re
 | `brand-rules.md` | University and college brand and style rules | Director (human) |
 | `central-comms-signoff.md` | Topics that need central communications approval | Director with central comms (human) |
 
+## Per-agent folders
+Each agent also has its own folder, `knowledge/<agent-name>/`. The agent reads it before every answer, and the README in each folder lists the documents that belong there (for example `knowledge/dean-voice-advisor/` for Dean speeches and edits). Put shared material in the files above, and agent-only material in the agent's folder.
+
 **Start here:** fill in `priorities.md`, `brand-rules.md`, and `central-comms-signoff.md` first. The agents work without them but will flag what's missing.

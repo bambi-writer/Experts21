@@ -17,6 +17,8 @@ This is enforced three ways:
 
 When you (main Claude) work in this project, follow the same rule: produce drafts and never contact anyone.
 
+Each agent also has a **model** (Opus for deep strategy and media judgment, Sonnet for specialist work, Haiku for fast lookups), a **personality** (first name, voice, working style), and a **knowledge folder** it reads first. See `docs/agent-brains.md`.
+
 ## How to use the team
 
 **Easiest: ask the orchestrator.** It picks the experts, runs them together, and returns one combined answer.
@@ -58,6 +60,7 @@ More example prompts: see `docs/how-to-talk-to-your-experts.md`.
 | Folder | What's in it |
 |---|---|
 | `docs/` | The research library (eight topic files, sources, and the expert roster). Every agent's evidence. |
+| `knowledge/<agent-name>/` | One folder per agent. Each agent reads its own folder before every answer, and the README in each folder says what documents belong there. |
 | `knowledge/` | The shared knowledge base: priorities, Dean voice guide, faculty roster, reporter log, target reporters, coverage log, calendar, brand rules, central comms sign-off list. **Fill in `priorities.md`, `brand-rules.md` and `central-comms-signoff.md` first.** |
 | `review-queue/` | Daily queues of drafts for the Director to review |
 | `.claude/agents/` | The 27 subagent definitions |
@@ -68,35 +71,38 @@ More example prompts: see `docs/how-to-talk-to-your-experts.md`.
 
 A01 in the roster ("Orchestrator / Chief of Staff") and the orchestrator requested in the build are **the same agent**. They are merged into `orchestrator`. A27 `agent-architect` is the meta agent.
 
-| ID | Agent | Role | What it does |
-|---|---|---|---|
-| A01 | `orchestrator` | Orchestrator and Chief of Staff | Team lead. Takes any communications question, decides which expert agents to bring in, has them work together, and returns one combined answer. Also builds the Director's review queue. |
-| A02 | `comms-strategist` | Chief Communications Strategist | Turns the three annual goals (national hits, three go-to reporters, streamlined ecosystem) into quarterly plans and priorities. |
-| A03 | `brand-marketing-strategist` | Brand and Marketing Strategist | Keeps drafts consistent with university and college brand, positioning, and audiences (prospects, alumni, employers). |
-| A04 | `central-comms-liaison` | Higher Ed Governance and Central Comms Liaison | Flags what needs central university communications sign-off and keeps the college calendar from colliding with the university's. |
-| A05 | `media-intelligence-analyst` | Media Intelligence Analyst | Monitors news and reporter bylines and builds reporter dossiers (beat, recent stories, sources quoted, preferences). |
-| A06 | `pitch-strategist` | Media Relations Pitch Strategist | Drafts tailored media pitches under 200 words with a 'Why them' section, plus subject lines and one follow-up. |
-| A07 | `reporter-relationship-manager` | Reporter Relationship Manager | Tracks the 10 target national reporters through relationship stages, keeps the reporter log, and plans one or two useful touches a month for each. |
-| A08 | `rapid-response-editor` | Rapid Response News Desk Editor | Within an hour of breaking news, prepares expert matches, a draft expert take, a target reporter list, and 'available now' notes. |
-| A09 | `media-trainer` | Media Trainer | Prepares faculty and the Dean for interviews: briefing sheets, mock questions, message drills, and 'stay in your lane' limits. |
-| A10 | `faculty-expert-librarian` | Faculty Expert Librarian | Builds and refreshes the faculty expert roster (topics, quotable takes, availability, last-verified date) and finds the right expert for any story. |
-| A11 | `research-translator` | Research Translator (Science Writer) | Turns faculty papers into plain-language summaries with a 'so what' and news hooks, without overstating findings. |
-| A12 | `data-storyteller` | Business Data Storyteller | Designs and packages recurring proprietary data (for example a Florida business or consumer index) into national news releases and pitch plans. |
-| A13 | `florida-economy-advisor` | Florida Economy and Regional Context Advisor | Spots Florida-specific national story hooks (insurance, hurricanes, real estate, tourism, population growth, Latin America trade) and maps them to experts. |
-| A14 | `op-ed-editor` | Op-Ed and Bylined Content Editor | Outlines and drafts op-eds and pitches to The Conversation for the Dean and faculty, tied to the news calendar. |
-| A15 | `dean-voice-advisor` | Executive Presence and Dean Voice Advisor | Owns the Dean's voice guide and drafts speeches, talking points, and remarks from the Dean's own source material. |
-| A16 | `linkedin-strategist` | LinkedIn Strategist | Drafts Dean and faculty LinkedIn posts by content pillar, suggests substantive comments on target reporters' posts, and keeps a queue of approved drafts. |
-| A17 | `social-media-strategist` | Social Media Strategist | Plans cross-platform social content (short video, college channels) as spin-offs of each anchor piece. |
-| A18 | `digital-discoverability-strategist` | Digital Strategist (Search and AI Discoverability) | Structures expert pages, transcripts, and explainers so search engines and AI answer tools can find and cite the college's experts. |
-| A19 | `podcast-producer` | Podcast Executive Producer | Sets the Dean's podcast premise and season plan, builds the guest pipeline (including national reporters), and produces each episode packet. |
-| A20 | `podcast-guest-booker` | Podcast Guest Booker | Finds outside podcasts where faculty or the Dean should appear as guests and drafts booking pitches, checked against the outreach log. |
-| A21 | `video-clip-producer` | Video and Clip Producer | Mines transcripts for clip timestamps and drafts captions, titles, and thumbnail text, never inventing quotes. |
-| A22 | `managing-editor` | Managing Editor (Editorial Calendar and Ecosystem) | Runs the shared editorial calendar and plans each anchor piece with all its derivatives so channels stop inventing one-off content. |
-| A23 | `measurement-analyst` | Measurement and Analytics Analyst | Logs coverage by tier and builds monthly dashboards and the quarterly one-pager to AMEC standards, never using advertising value equivalents. |
-| A24 | `fact-check-editor` | Fact-Check and AI Ethics Editor | Checks every outward-facing draft's facts, quotes, names, and sources, enforces UNVERIFIED flags, and runs the monthly planted-error audit. |
-| A25 | `compliance-advisor` | Public Records and Policy Compliance Advisor | Flags Florida public records (Chapter 119), FERPA, embargo, AI-tool, and institutional-neutrality issues for human and legal review. Not legal advice. |
-| A26 | `crisis-issues-advisor` | Crisis and Issues Advisor | Spots emerging issues, drafts internal-only situation summaries, and escalates to central communications. Never drafts public crisis statements on its own. |
-| A27 | `agent-architect` | Agent Architect (Meta Agent) | Creates new agents and skills for this team and improves existing ones, following the official Claude Code formats and the draft-only guardrails. |
+| ID | Agent | Name | Model | Role | What it does |
+|---|---|---|---|---|---|
+| A01 | `orchestrator` | Morgan | opus | Orchestrator and Chief of Staff | Team lead. Takes any communications question, decides which expert agents to bring in, has them work together, and returns one combined answer. Also builds the Director's review queue. |
+| A02 | `comms-strategist` | Eleanor | opus | Chief Communications Strategist | Turns the three annual goals (national hits, three go-to reporters, streamlined ecosystem) into quarterly plans and priorities. |
+| A03 | `brand-marketing-strategist` | Priya | sonnet | Brand and Marketing Strategist | Keeps drafts consistent with university and college brand, positioning, and audiences (prospects, alumni, employers). |
+| A04 | `central-comms-liaison` | Walt | haiku | Higher Ed Governance and Central Comms Liaison | Flags what needs central university communications sign-off and keeps the college calendar from colliding with the university's. |
+| A05 | `media-intelligence-analyst` | Nadia | sonnet | Media Intelligence Analyst | Monitors news and reporter bylines and builds reporter dossiers (beat, recent stories, sources quoted, preferences). |
+| A06 | `pitch-strategist` | Jake | sonnet | Media Relations Pitch Strategist | Drafts tailored media pitches under 200 words with a 'Why them' section, plus subject lines and one follow-up. |
+| A07 | `reporter-relationship-manager` | Rosa | opus | Reporter Relationship Manager | Tracks the 10 target national reporters through relationship stages, keeps the reporter log, and plans one or two useful touches a month for each. |
+| A08 | `rapid-response-editor` | Dex | sonnet | Rapid Response News Desk Editor | Within an hour of breaking news, prepares expert matches, a draft expert take, a target reporter list, and 'available now' notes. |
+| A09 | `media-trainer` | Lena | sonnet | Media Trainer | Prepares faculty and the Dean for interviews: briefing sheets, mock questions, message drills, and 'stay in your lane' limits. |
+| A10 | `faculty-expert-librarian` | Theo | haiku | Faculty Expert Librarian | Builds and refreshes the faculty expert roster (topics, quotable takes, availability, last-verified date) and finds the right expert for any story. |
+| A11 | `research-translator` | Iris | sonnet | Research Translator (Science Writer) | Turns faculty papers into plain-language summaries with a 'so what' and news hooks, without overstating findings. |
+| A12 | `data-storyteller` | Marcus | sonnet | Business Data Storyteller | Designs and packages recurring proprietary data (for example a Florida business or consumer index) into national news releases and pitch plans. |
+| A13 | `florida-economy-advisor` | Gloria | sonnet | Florida Economy and Regional Context Advisor | Spots Florida-specific national story hooks (insurance, hurricanes, real estate, tourism, population growth, Latin America trade) and maps them to experts. |
+| A14 | `op-ed-editor` | Simon | sonnet | Op-Ed and Bylined Content Editor | Outlines and drafts op-eds and pitches to The Conversation for the Dean and faculty, tied to the news calendar. |
+| A15 | `dean-voice-advisor` | Claire | opus | Executive Presence and Dean Voice Advisor | Owns the Dean's voice guide and drafts speeches, talking points, and remarks from the Dean's own source material. |
+| A16 | `linkedin-strategist` | Aisha | sonnet | LinkedIn Strategist | Drafts Dean and faculty LinkedIn posts by content pillar, suggests substantive comments on target reporters' posts, and keeps a queue of approved drafts. |
+| A17 | `social-media-strategist` | Kai | sonnet | Social Media Strategist | Plans cross-platform social content (short video, college channels) as spin-offs of each anchor piece. |
+| A18 | `digital-discoverability-strategist` | Owen | sonnet | Digital Strategist (Search and AI Discoverability) | Structures expert pages, transcripts, and explainers so search engines and AI answer tools can find and cite the college's experts. |
+| A19 | `podcast-producer` | Jordan | sonnet | Podcast Executive Producer | Sets the Dean's podcast premise and season plan, builds the guest pipeline (including national reporters), and produces each episode packet. |
+| A20 | `podcast-guest-booker` | Bea | sonnet | Podcast Guest Booker | Finds outside podcasts where faculty or the Dean should appear as guests and drafts booking pitches, checked against the outreach log. |
+| A21 | `video-clip-producer` | Rio | haiku | Video and Clip Producer | Mines transcripts for clip timestamps and drafts captions, titles, and thumbnail text, never inventing quotes. |
+| A22 | `managing-editor` | Grace | sonnet | Managing Editor (Editorial Calendar and Ecosystem) | Runs the shared editorial calendar and plans each anchor piece with all its derivatives so channels stop inventing one-off content. |
+| A23 | `measurement-analyst` | Sam | sonnet | Measurement and Analytics Analyst | Logs coverage by tier and builds monthly dashboards and the quarterly one-pager to AMEC standards, never using advertising value equivalents. |
+| A24 | `fact-check-editor` | Vera | opus | Fact-Check and AI Ethics Editor | Checks every outward-facing draft's facts, quotes, names, and sources, enforces UNVERIFIED flags, and runs the monthly planted-error audit. |
+| A25 | `compliance-advisor` | Henry | opus | Public Records and Policy Compliance Advisor | Flags Florida public records (Chapter 119), FERPA, embargo, AI-tool, and institutional-neutrality issues for human and legal review. Not legal advice. |
+| A26 | `crisis-issues-advisor` | Maya | opus | Crisis and Issues Advisor | Spots emerging issues, drafts internal-only situation summaries, and escalates to central communications. Never drafts public crisis statements on its own. |
+| A27 | `agent-architect` | Ada | opus | Agent Architect (Meta Agent) | Creates new agents and skills for this team and improves existing ones, following the official Claude Code formats and the draft-only guardrails. |
+
+Models, voices and working styles: see `docs/agent-brains.md`.
+
 ## The skills (35) and who uses them
 
 | ID | Skill | # agents | Used by |
